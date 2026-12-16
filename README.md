@@ -1,0 +1,46 @@
+# Plan My Marriage
+
+**One wedding. One plan.**
+
+A planned workspace for couples and their families to coordinate wedding events, responsibilities, expenses and guest participation.
+
+## Status
+
+M01–M02 cover the repository foundation and a minimal rendering check at `/`. Product pages, APIs and integrations are pending.
+
+## Local development
+
+Use Node.js 22.x and npm. With nvm installed, run `nvm use` from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). No credentials are required. Next.js downloads Geist during initial compilation, so allow network access. Future local secrets belong in ignored `.env.local`. Document variable names in `.env.example` without values.
+
+## Commands
+
+| npm run      | Purpose                                      |
+| ------------ | -------------------------------------------- |
+| dev          | Start development                            |
+| build        | Build for production                         |
+| start        | Serve a completed build                      |
+| lint         | Check ESLint rules                           |
+| lint:fix     | Apply available ESLint fixes                 |
+| typecheck    | Generate route types and check TypeScript    |
+| format       | Format project files excluding approved docs |
+| format:check | Check formatting                             |
+
+## Repository
+
+- `src/app/` contains the Next.js App Router layout, Tailwind CSS theme and public verification page. The UI uses React and strict TypeScript.
+- `docs/` holds the approved designs for the planned modular monolith.
+- [AGENTS.md](AGENTS.md) describes development conventions.
+
+## Approved documentation
+
+1. [Product requirements](docs/01-product-requirements.md)
+2. [System design](docs/02-system-design.md)
+3. [Database design](docs/03-database-design.md)
+4. [API design](docs/04-api-design.md)

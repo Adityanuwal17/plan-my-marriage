@@ -1,0 +1,22 @@
+@import 'tailwindcss' source('../');
+
+@theme inline {
+  --font-sans: var(--font-geist), sans-serif;
+}
+
+@theme static {
+  --color-primary: #315fc5;
+  --color-primary-hover: #254fae;
+  --color-foreground: #14243a;
+  --color-accent: #b8c9f4;
+  --color-background: #f5f8fc;
+  --color-surface: #ffffff;
+  --color-muted-foreground: #64748b;
+  --color-border: #e2e8f0;
+}
+
+body {
+  color-scheme: light;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
