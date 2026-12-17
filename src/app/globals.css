@@ -41,7 +41,7 @@
   --shadow-preview: 0 12px 32px rgb(20 36 58 / 0.08);
 
   --container-page: 73.5rem;
-  --spacing-page: 1rem;
+  --spacing-page-gutter: 1rem;
   --spacing-section: 4rem;
   --spacing-control-sm: 2.25rem;
   --spacing-control: 2.5rem;
@@ -113,7 +113,7 @@
 
   @media (width >= 48rem) {
     :root {
-      --spacing-page: 1.5rem;
+      --spacing-page-gutter: 1.5rem;
       --spacing-section: 6rem;
       --text-display: 4.25rem;
       --text-display--line-height: 4.625rem;

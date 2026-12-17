@@ -6,7 +6,7 @@ A planned workspace for couples and their families to coordinate wedding events,
 
 ## Status
 
-M01–M02 cover the repository foundation and a minimal rendering check at `/`. Product pages, APIs and integrations are pending.
+The foundation includes shared UI components, Indian currency and date formatting, and automated tests. V1 is English-only. The root page is a rendering check. Product pages, APIs and integrations are pending.
 
 ## Local development
 
@@ -32,6 +32,14 @@ Open [localhost:3000](http://localhost:3000). No credentials are required. Next.
 | format       | Format project files excluding approved docs |
 | format:check | Check formatting                             |
 
+## Shared UI
+
+- Import individual controls from `@/components/ui` and the Stitch wordmark or compact mark from `@/components/brand/logo`. Use the theme in `src/app/globals.css` and `cn` from `@/shared/styles/cn` for class overrides.
+- Buttons default to `type="button"`. Set `type="submit"` for forms and `loading` during submission. For navigation, apply `buttonVariants` to a Next.js Link.
+- Associate Label and Input with matching htmlFor and id. Connect field errors with aria-invalid and aria-describedby. Use a labelled Spinner for standalone loading states.
+- Use Lucide outline icons, typically 16px inline and 20px for controls. Hide decorative icons from assistive technology and name icon-only controls.
+- The Chromium component test renders static markup against the production stylesheet and saves mobile and desktop previews under `test-results/`. Interaction tests use Testing Library.
+
 ## Testing
 
 Use Node 22.20.0 (verified) or a compatible newer 22.x release. After `npm ci`, run `npx playwright install chromium` once and repeat after browser version updates.
@@ -47,7 +55,7 @@ Use Node 22.20.0 (verified) or a compatible newer 22.x release. After `npm ci`, 
 
 Place `*.test.ts` and `*.test.tsx` beside the source under `src/`. Vitest uses jsdom and Testing Library with automatic cleanup. Use `// @vitest-environment node` for server tests.
 
-Place browser journeys in `tests/e2e/*.spec.ts`. Playwright needs port 3197 free on localhost and builds a fresh production server for each run. Restart UI mode to rebuild after app edits. Failed traces are saved under `test-results/`. Browser tests run separately from Vitest coverage.
+Place browser journeys in `tests/e2e/*.spec.{ts,tsx}`. Playwright needs port 3197 free on localhost and builds a fresh production server for each run. Restart UI mode to rebuild after app edits. Failed traces are saved under `test-results/`. Browser tests run separately from Vitest coverage.
 
 ## Repository
 
