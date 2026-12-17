@@ -17,7 +17,27 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). No credentials are required. Next.js downloads Geist during initial compilation, so allow network access. Future local secrets belong in ignored `.env.local`. Document variable names in `.env.example` without values.
+Open [localhost:3000](http://localhost:3000). The landing page, production build and unit tests work without database credentials. Next.js downloads Geist during initial compilation, so allow network access. Future local secrets belong in ignored `.env.local`. Document variable names in `.env.example` without values.
+
+## Local MongoDB Atlas setup
+
+Use a development cluster or database with a database-specific user and allow your current IP address in Atlas. Keep credentials out of Git, chat and logs.
+
+1. If `.env.local` does not exist, copy `.env.example` to `.env.local` at the project root.
+2. In Atlas, open **Connect → Drivers → Node.js**. Set `MONGODB_URI` to the driver URI with your database user's credentials. Percent-encode special characters in the username and password. Leave the database path empty and preserve the Atlas query options.
+3. Set `MONGODB_DB_NAME` to the development database name, for example `plan_my_marriage_dev`. Use 1–63 ASCII letters, digits, underscores or hyphens.
+4. Restart the development server after changing either setting.
+
+Example format (placeholders only)
+
+```dotenv
+MONGODB_URI=mongodb+srv://<user>:<encoded-password>@<cluster-host>/?retryWrites=true&w=majority
+MONGODB_DB_NAME=plan_my_marriage_dev
+```
+
+Server-side database operations should await `connectDatabase()` from `@/infrastructure/database/connection`. The first call validates the environment and opens a connection. Concurrent calls share that attempt. The default pool allows up to five connections per server per runtime instance. Do not disconnect after each request.
+
+The landing page does not call MongoDB. The connection tests mock Mongoose, so passing them does not verify live Atlas access.
 
 ## Commands
 
