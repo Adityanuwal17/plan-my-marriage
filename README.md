@@ -37,7 +37,15 @@ MONGODB_DB_NAME=plan_my_marriage_dev
 
 Server-side database operations should await `connectDatabase()` from `@/infrastructure/database/connection`. The first call validates the environment and opens a connection. Concurrent calls share that attempt. The default pool allows up to five connections per server per runtime instance. Do not disconnect after each request.
 
-The landing page does not call MongoDB. The connection tests mock Mongoose, so passing them does not verify live Atlas access.
+The landing page does not call MongoDB. The connection unit tests mock Mongoose. Run the separate integration suite to verify live Atlas access.
+
+## Database integration tests
+
+1. Create a dedicated [Atlas database user](https://www.mongodb.com/docs/atlas/security-add-mongodb-users/) such as `pmm_test_app` with a unique password. Assign only the `readWrite` role on `plan_my_marriage_test`. Use a non-production cluster and allow your current IP address.
+2. Set `MONGODB_TEST_URI` in the ignored root file `.env.test.local`. Use the Atlas `mongodb+srv://` driver URI with percent-encoded credentials and an empty database path ending in `/` before any query options. The suite selects the database itself.
+3. Run `npm run test:integration`. This command requires the test URI and never falls back to `MONGODB_URI`. Ordinary unit, coverage and browser tests do not run this suite.
+
+Before writing, the suite verifies connection reuse, the selected database and the authenticated user's roles. It exercises CRUD, transaction commit and rollback with synthetic records in a unique `integration_<uuid>` collection. Teardown drops only that collection and verifies removal. If the process is killed, check for a leftover test collection before rerunning.
 
 ## API conventions
 
@@ -74,14 +82,15 @@ Follow [API design](docs/04-api-design.md) sections 7–11, 41–42 and 49. The 
 
 Use Node 22.20.0 (verified) or a compatible newer 22.x release. After `npm ci`, run `npx playwright install chromium` once and repeat after browser version updates.
 
-| npm command           | Purpose                                           |
-| --------------------- | ------------------------------------------------- |
-| npm test              | Run colocated Vitest tests once                   |
-| npm run test:watch    | Rerun affected tests during development           |
-| npm run test:coverage | Print V8 coverage and write coverage/index.html   |
-| npm run check         | Run lint, typecheck, formatting checks and Vitest |
-| npm run test:e2e      | Build the app and test it in Chromium             |
-| npm run test:e2e:ui   | Open Playwright's interactive runner              |
+| npm command              | Purpose                                           |
+| ------------------------ | ------------------------------------------------- |
+| npm test                 | Run offline Vitest tests once                     |
+| npm run test:integration | Run live Atlas tests with dedicated credentials   |
+| npm run test:watch       | Rerun affected tests during development           |
+| npm run test:coverage    | Print V8 coverage and write coverage/index.html   |
+| npm run check            | Run lint, typecheck, formatting checks and Vitest |
+| npm run test:e2e         | Build the app and test it in Chromium             |
+| npm run test:e2e:ui      | Open Playwright's interactive runner              |
 
 Place `*.test.ts` and `*.test.tsx` beside the source under `src/`. Vitest uses jsdom and Testing Library with automatic cleanup. Use `// @vitest-environment node` for server tests.
 
