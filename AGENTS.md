@@ -18,7 +18,7 @@ A shared wedding workspace for couples and families, with restricted guest acces
 - Keep Next.js App Router pages and /api/v1 Route Handlers thin. Organise the modular monolith by feature under src/modules. Use internal service calls across modules.
 - Keep services, repositories and Mongoose models in each module's server/ directory. Mark sensitive modules with server-only. Isolate MongoDB Atlas and provider clients in src/infrastructure. Never expose secrets or log credentials.
 - Validate requests with Zod. Enforce permissions, trusted wedding scope, archive rules and guest restrictions on the server. Follow documented API responses.
-- Keep feature UI local and reusable UI in src/components. Follow approved Stitch references, Geist and Nordic Blue tokens. Check keyboard access, responsive layouts and English/Hindi support.
+- Keep feature UI local and reusable UI in src/components. Follow approved Stitch references, Geist and Nordic Blue tokens. Check keyboard access and responsive layouts. V1 is English-only. Preserve Unicode user content, Indian currency formatting and wedding timezones.
 
 ## Testing
 
