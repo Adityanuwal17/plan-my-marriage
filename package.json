@@ -13,7 +13,13 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "check": "npm run lint && npm run typecheck && npm run format:check && npm test"
   },
   "dependencies": {
     "next": "16",
@@ -21,16 +27,25 @@
     "react-dom": "19"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "22",
     "@types/react": "19",
     "@types/react-dom": "19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "9",
     "eslint-config-next": "16",
     "eslint-config-prettier": "10",
+    "jsdom": "^29.1.1",
     "postcss": "8",
     "prettier": "3",
     "tailwindcss": "4",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
   }
 }

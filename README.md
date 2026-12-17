@@ -32,6 +32,23 @@ Open [localhost:3000](http://localhost:3000). No credentials are required. Next.
 | format       | Format project files excluding approved docs |
 | format:check | Check formatting                             |
 
+## Testing
+
+Use Node 22.20.0 (verified) or a compatible newer 22.x release. After `npm ci`, run `npx playwright install chromium` once and repeat after browser version updates.
+
+| npm command           | Purpose                                           |
+| --------------------- | ------------------------------------------------- |
+| npm test              | Run colocated Vitest tests once                   |
+| npm run test:watch    | Rerun affected tests during development           |
+| npm run test:coverage | Print V8 coverage and write coverage/index.html   |
+| npm run check         | Run lint, typecheck, formatting checks and Vitest |
+| npm run test:e2e      | Build the app and test it in Chromium             |
+| npm run test:e2e:ui   | Open Playwright's interactive runner              |
+
+Place `*.test.ts` and `*.test.tsx` beside the source under `src/`. Vitest uses jsdom and Testing Library with automatic cleanup. Use `// @vitest-environment node` for server tests.
+
+Place browser journeys in `tests/e2e/*.spec.ts`. Playwright needs port 3197 free on localhost and builds a fresh production server for each run. Restart UI mode to rebuild after app edits. Failed traces are saved under `test-results/`. Browser tests run separately from Vitest coverage.
+
 ## Repository
 
 - `src/app/` contains the Next.js App Router layout, Tailwind CSS theme and public verification page. The UI uses React and strict TypeScript.

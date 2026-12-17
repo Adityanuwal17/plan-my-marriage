@@ -20,6 +20,12 @@ A shared wedding workspace for couples and families, with restricted guest acces
 - Validate requests with Zod. Enforce permissions, trusted wedding scope, archive rules and guest restrictions on the server. Follow documented API responses.
 - Keep feature UI local and reusable UI in src/components. Follow approved Stitch references, Geist and Nordic Blue tokens. Check keyboard access, responsive layouts and English/Hindi support.
 
+## Testing
+
+- Add relevant tests alongside each change, including failure cases and regressions. Prioritise authentication, permissions, wedding isolation and data integrity.
+- Colocate Vitest tests with source. Use Testing Library for user-visible behaviour and Playwright in tests/e2e for browser journeys. Never target production data or services.
+- Run npm run check and relevant browser tests. Report any skipped or failed checks.
+
 ## Future scope
 
 Include organiser website management and organiser invitation acceptance when scheduled. Follow document 04 for users, expense-categories, website, emails, visitor and conditional config routes.

@@ -13,3 +13,5 @@ next-env.d.ts
 *.tmp
 *.swp
 .DS_Store
+test-results/
+playwright-report/
