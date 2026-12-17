@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import mongoose from 'mongoose';
+import { DatabaseConnectionError } from '@/shared/errors/database-error';
 import { connectDatabase } from './connection';
 
 vi.mock('server-only', () => ({}));
@@ -66,7 +67,9 @@ test('does not contact the driver for empty credentials and allows a later retry
 
 test('sanitises driver failures and releases the rejected attempt', async () => {
   connect.mockRejectedValueOnce(new Error('sensitive driver details'));
-  await expect(connectDatabase()).rejects.toThrow(
+  const attempt = connectDatabase();
+  await expect(attempt).rejects.toBeInstanceOf(DatabaseConnectionError);
+  await expect(attempt).rejects.toThrow(
     /^MongoDB connection failed\. Check the database configuration and network access\.$/,
   );
   await expect(connectDatabase()).resolves.toBe(mongoose.connection);

@@ -39,6 +39,16 @@ Server-side database operations should await `connectDatabase()` from `@/infrast
 
 The landing page does not call MongoDB. The connection tests mock Mongoose, so passing them does not verify live Atlas access.
 
+## API conventions
+
+Follow [API design](docs/04-api-design.md) sections 7–11, 41–42 and 49. The shared helpers do not register routes or connect to MongoDB.
+
+- Wrap each Route Handler in `handleApiRequest`. Use `parseJsonBody`, `parseParams`, `parseResourceId` and `parseQuery` from `src/shared/api/request.ts`. Pass explicit Zod object schemas, omit server-controlled fields and use strict objects for nested input. Apply permissions and cross-record rules in services.
+- JSON requests default to a 1 MiB limit, configurable per endpoint. Malformed JSON returns `INVALID_JSON` (400), oversized bodies return `PAYLOAD_TOO_LARGE` (413) and other content types return `UNSUPPORTED_MEDIA_TYPE` (415). Schema failures return 422.
+- For lists, use `paginationSchema().safeExtend(...)` to add permitted filters and the shape of `sortingSchema([...])`. Page and limit default to 1 and 25, with a maximum limit of 100. Repeated keys are rejected. The shared search schema accepts 1–100 characters after trimming. Build queries from validated fields, escape literal searches and add an ID tie-breaker for stable ordering.
+- Use `successResponse`, `paginatedResponse` or `messageResponse` with explicitly selected public fields. Never pass raw database documents. Responses default to private, no-store.
+- Throw `AppError` with a catalogue code for known failures. Use only public text for Zod messages and field details. Never interpolate submitted values or upstream exceptions. A positive integer `retryAfterSeconds` on a 429 response sets both the JSON field and Retry-After header.
+
 ## Commands
 
 | npm run      | Purpose                                      |

@@ -1,5 +1,6 @@
 import 'server-only';
 import mongoose, { type Connection } from 'mongoose';
+import { DatabaseConnectionError } from '@/shared/errors/database-error';
 import { getDatabaseConfig } from './config';
 
 // Preserve the in-flight attempt across Next.js development module reloads.
@@ -15,9 +16,7 @@ async function openDatabase(): Promise<Connection> {
     return client.connection;
   } catch {
     // Driver errors can include connection details. Never forward the raw error.
-    throw new Error(
-      'MongoDB connection failed. Check the database configuration and network access.',
-    );
+    throw new DatabaseConnectionError();
   }
 }
 
