@@ -34,8 +34,11 @@ test('shared controls retain focus, sizing and readable states across viewports'
       </div>
     </Card>,
   );
-  await page.locator('main').evaluate((main, html) => {
+  await page.evaluate((html) => {
+    const main = document.createElement('main');
+    main.className = 'mx-auto max-w-page px-page-gutter';
     main.innerHTML = html;
+    document.body.replaceChildren(main);
   }, fixture);
   const input = page.getByLabel('Email address');
   const button = page.getByRole('button', { name: 'Continue' });
@@ -56,7 +59,9 @@ test('shared controls retain focus, sizing and readable states across viewports'
   );
   for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 800 });
-    await expect(page.getByRole('main')).toHaveCSS('width', Math.min(width, 1176) + 'px');
+    const main = page.getByRole('main');
+    await expect(main).toHaveCSS('width', Math.min(width, 1176) + 'px');
+    await expect(main).toHaveCSS('padding-inline', width < 768 ? '16px' : '24px');
     expect(
       await input.evaluate((element) => element.getBoundingClientRect().width),
     ).toBeGreaterThan(210);

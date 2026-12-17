@@ -6,7 +6,7 @@ A planned workspace for couples and their families to coordinate wedding events,
 
 ## Status
 
-The foundation includes shared UI components, Indian currency and date formatting, and automated tests. V1 is English-only. The root page is a rendering check. Product pages, APIs and integrations are pending.
+The foundation includes shared UI components, Indian currency and date formatting, and automated tests. V1 is English-only. The public landing page at `/` uses illustrative wedding data. Sign-in, registration, legal and contact actions show availability notices until their destinations are ready. Organiser and guest workflows are pending.
 
 ## Local development
 

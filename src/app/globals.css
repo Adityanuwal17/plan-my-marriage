@@ -1,4 +1,6 @@
 @import 'tailwindcss' source('../');
+/* The shared layout fixture lives outside the scanned src directory. */
+@source inline("max-w-page px-page-gutter");
 
 @theme inline {
   --font-sans: var(--font-geist), sans-serif;
